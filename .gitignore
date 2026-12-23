@@ -1,0 +1,41 @@
+# Publish only reviewed source files. New files stay local until listed here.
+# This excludes .whatsapp/ (sessions, keys, users), .wwebjs_*, .puppeteer/,
+# SQLite files including WALs, documents, .env, .aws/, model/, dependencies,
+# local configs, logs, evaluation labels, archives and generated artifacts.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/setup.sh
+!/start-bot.sh
+!/package.json
+!/package-lock.json
+!/bot.js
+!/cloud.js
+!/meta.env.example
+!/bridge.js
+!/server.py
+!/engine.py
+!/library_config.py
+!/encoder.py
+!/extraction.py
+!/metadata.py
+!/query.py
+!/scan.py
+!/whatsapp.py
+!/downloads.py
+!/nautilus_cloud.py
+!/native_search.py
+!/shell_search.py
+!/install-shell.sh
+!/test_native.py
+!/test_shell.py
+!/benchmark.py
+!/evaluate.py
+!/test_search.py
+!/test_bot.js
+!/web/
+/web/*
+!/web/app.js
+!/web/style.css
+!/web/index.html

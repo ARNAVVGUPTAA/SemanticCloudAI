@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic Cloud</title><link rel="stylesheet" href="/style.css">
+<body>
+<aside>
+<strong><svg width="34" height="36" viewBox="0 0 36 36"><path fill="#5734da" d="M1 24l17-9 17 9-17 10z"/><path fill="#9073ff" d="M1 17l17-9 17 9-17 10z"/><path fill="#6341eb" d="M1 10l17-9 17 9-17 10z"/></svg>Semantic Cloud</strong>
+<nav><button data-view="Library" class="active"><i data-i="grid"></i>Library</button><button data-view="Starred"><i data-i="star"></i>Starred</button><button data-view="Diagnostics"><i data-i="pulse"></i>Diagnostics</button></nav>
+<div id="local"><span></span>Local workspace</div><div id="watch"></div>
+</aside>
+<main>
+<header><h2 id="heading">Library</h2><div class="actions"><button id="add-folder"><i data-i="folder"></i>Add folder</button><button class="primary" id="add"><i data-i="plus"></i>Add files</button></div></header>
+<section id="hero">
+<canvas></canvas>
+<h1>Find your files</h1>
+<form><i data-i="search"></i><input id="q" type="search" placeholder="Search by meaning, name or phrase…" aria-label="Search files"><kbd>/</kbd><button aria-label="Search"><i data-i="arrow"></i></button></form>
+</section>
+<p id="status" role="status"></p>
+<details id="issues" hidden><summary></summary><div></div></details>
+<section id="library">
+<div class="bar"><h3 id="title">All files</h3><small id="count"></small><select id="type" aria-label="File type"><option value="">All types</option><option>PDF</option><option>TXT</option><option>MD</option><option>Images</option></select></div>
+<div id="rows"></div>
+</section>
+<pre hidden></pre>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<input id="files" type="file" multiple hidden accept=".pdf,.txt,.md,.jpg,.jpeg,.png">
+</main>
+<dialog><div class="bar"><h3></h3><button id="close" aria-label="Close">×</button></div><article></article><button id="remove">Remove from index</button></dialog>
+<script src="/app.js"></script>
+</body></html>

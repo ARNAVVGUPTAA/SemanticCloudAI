@@ -1,0 +1,6 @@
+{
+  "name": "semantic-cloud-whatsapp",
+  "private": true,
+  "scripts": {"bot": "node bot.js", "test": "node --test test_bot.js"},
+  "engines": {"node": ">=22.13"}
+}
