@@ -1,0 +1,59 @@
+name: Rust desktop
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      SC_DATA_DIR: ${{ github.workspace }}/.ci-state
+      SC_MODEL_DIR: ${{ github.workspace }}/.ci-state/model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux extraction tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-eng libssl-dev pkg-config
+      - name: Install macOS extraction tools
+        if: runner.os == 'macOS'
+        run: brew install poppler tesseract
+      - name: Install Windows extraction tools
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install poppler tesseract --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Native dependency installation failed' }
+          foreach ($tool in @('pdftotext','pdftoppm','tesseract')) {
+            $roots = @('C:\ProgramData\chocolatey\lib','C:\Program Files\Tesseract-OCR')
+            $exe = Get-ChildItem $roots -Recurse -Filter "$tool.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $exe) { throw "Missing $tool" }
+            "SC_$($tool.ToUpper())=$($exe.FullName)" >> $env:GITHUB_ENV
+          }
+      - name: Autocomplete UI behavior
+        run: node test_autocomplete.js
+      - name: Format
+        run: cargo fmt --check
+      - name: Build release
+        run: cargo build --release --locked
+      - name: Install model and check dependencies
+        run: cargo run --release --locked -- setup
+      - name: Test inference, extraction and live HTTP
+        run: cargo test --locked -- --include-ignored
+      - name: Package binary, runtime and model
+        shell: pwsh
+        run: ./scripts/package.ps1 -ModelDirectory $env:SC_MODEL_DIR
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-cloud-${{ matrix.os }}
+          path: |
+            dist/semantic-cloud.zip
+            dist/semantic-cloud.tar.gz
+          if-no-files-found: error

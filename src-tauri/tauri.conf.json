@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Semantic Cloud",
+  "version": "0.1.0",
+  "identifier": "io.semanticcloud.desktop",
+  "build": { "frontendDist": "../web" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "title": "Semantic Cloud", "width": 1180, "height": 800, "minWidth": 640, "minHeight": 480 }],
+    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": { "../model/": "model/" },
+    "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"],
+    "linux": { "deb": { "depends": ["libwebkit2gtk-4.1-0", "poppler-utils", "tesseract-ocr", "tesseract-ocr-eng"] } }
+  }
+}
